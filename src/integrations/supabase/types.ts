@@ -22,6 +22,7 @@ export type Database = {
           status: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           blocked?: boolean
           id: string
