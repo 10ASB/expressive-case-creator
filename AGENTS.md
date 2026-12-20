@@ -24,4 +24,6 @@
 - Count currently connected browser tabs using anonymous Realtime Presence with a random per-tab session key retained across reloads and no visitor metadata; never present this as historical visits or unique people.
 - Scope assistant UI colors inside its tool independently of chapter palettes, so changing chat colors preserves Vision's character colors.
 - Strip devtools data-tsd-source attributes from R3F scene modules via the vite.config.ts post plugin, because R3F treats dashed props as nested paths and crashes.
+- Keep case-study fields, placeholder slots, picture labels and skill evidence in the shared data modules and render every project through one CaseDetails component, so missing proof shows an honest label instead of invented content.
+- Keep the main navigation in one navItems list that a test matches against the route tree, so no menu entry can point at a missing page.
 - Play full-screen hero moves through one lazy-loaded, click-through R3F overlay (cinematic-fx) triggered by ChapterMark 'hero-fx' events, so sections stay lightweight and only one WebGL effect runs at a time.

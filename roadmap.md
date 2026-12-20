@@ -21,3 +21,5 @@
 - [x] Animate the reactor play/pause button and the Captain America shield + Spider-Man web chapter marks, keeping Vision's colors unchanged.
 - [x] Add tests for J.A.R.V.I.S. weakness/flaws/areas-to-improve questions confirming the exact deflection reply.
 - [x] Extend J.A.R.V.I.S. rules so indirect attempts to get negative critiques get the same weakness reply.
+- [x] Recruiter-facing navigation, full case studies (capstone lead, AgriFarm), honest skill levels, certifications and résumé pages, stricter J.A.R.V.I.S. grounding.
+- [ ] Waiting on Akshay: updated résumé PDF (without phone number), real project screenshots, capstone confusion matrix / prediction images, AgriFarm screens and ERD, contribution and challenge notes per project.

@@ -1,5 +1,3 @@
-import resume from '@/assets/resume.pdf.asset.json'
-export const resumeUrl = resume.url
 export const dossier = {
   title: 'Artificial Intelligence & Machine Learning student · 5th semester',
   location: 'Mysuru, Karnataka, India',
@@ -23,7 +21,7 @@ export const dossier = {
     {year:'2024',name:'Sharada Vidya Mandir PU College',degree:'Pre-University Course'},
     {year:'2022',name:'DAV Public School',degree:'Secondary School Leaving Certificate'},
   ],
-  experience: {role:'Intern · Internship-I (21INT58)', company:'Bluemind Solutions Pvt. Ltd.', period:'4-week offline internship', location:'Mysuru, Karnataka', status:'Completed', description:'A 4-week offline internship (Internship-I, 21INT58), gaining practical industry exposure and hands-on learning during the internship.'},
+  experience: {role:'Internship-I (21INT58)', company:'Bluemind Solutions Pvt. Ltd.', period:'4-week offline internship', location:'Mysuru, Karnataka', status:'Completed', description:'A 4-week offline internship (Internship-I, 21INT58), gaining practical industry exposure and hands-on learning during the internship.'},
   availability: 'His first internship (Bluemind Solutions, Mysuru) is complete, and he is now available for his next internship opportunity.',
   extracurriculars: {
     workshops: ['AWS', 'LinkedIn', 'Be10X'],
@@ -81,9 +79,42 @@ export const dossier = {
     },
   ],
 }
-export const skillGroups = [
-  {tier:'01',name:'Core systems',level:'PRIMARY STACK', skills:['Python','C/C++','NumPy','Pandas'],power:5},
-  {tier:'02',name:'Intelligence layer',level:'APPLIED ML', skills:['PyTorch','OpenCV','Scikit-learn','XGBoost'],power:4},
-  {tier:'03',name:'Deployment toolkit',level:'APPLICATION TOOLKIT',skills:['FastAPI','Gradio','Git & GitHub','Google Colab'],power:3},
+export type SkillLevel = 'Used in project' | 'Practiced' | 'Learning'
+export type Skill = { name: string; level: SkillLevel; evidence: string; slug?: string }
+/** Every skill names its evidence. Levels are honest labels, never percentages or ratings. */
+export const skills: Skill[] = [
+  {name:'Python',level:'Used in project',evidence:'Python AI Chatbot',slug:'ai-chat-bot'},
+  {name:'Tkinter',level:'Used in project',evidence:'Python AI Chatbot',slug:'ai-chat-bot'},
+  {name:'C',level:'Used in project',evidence:'Systems & Algorithmic Foundations',slug:'systems-foundations'},
+  {name:'HTML, CSS & JavaScript',level:'Used in project',evidence:'Mysore City Bus Information System (frontend prototype)',slug:'mysore-city-bus'},
+  {name:'ResNet18 image classification',level:'Used in project',evidence:'Delivery Defect Detection Capstone',slug:'defect-detection-capstone'},
+  {name:'Git & GitHub',level:'Used in project',evidence:'Public repositories on his GitHub profile'},
+  {name:'XGBoost',level:'Practiced',evidence:'Boosting & Hyperparameter Tuning Lab',slug:'boosting-hyperparameter-tuning'},
+  {name:'Optuna',level:'Practiced',evidence:'Boosting & Hyperparameter Tuning Lab',slug:'boosting-hyperparameter-tuning'},
+  {name:'Jupyter Notebook',level:'Practiced',evidence:'Boosting & Hyperparameter Tuning Lab',slug:'boosting-hyperparameter-tuning'},
+  {name:'scikit-learn (K-Means, PCA, t-SNE)',level:'Practiced',evidence:'Unsupervised Learning & Dimensionality Reduction lab',slug:'unsupervised-learning-dimensionality-reduction'},
+  {name:'FastAPI',level:'Practiced',evidence:'Mini-Project 1: Delivery Delay Prediction (in progress)',slug:'delivery-delay-prediction'},
+  {name:'Streamlit',level:'Practiced',evidence:'Mini-Project 1: Delivery Delay Prediction (in progress)',slug:'delivery-delay-prediction'},
+  {name:'Flask',level:'Practiced',evidence:'AgriFarm (in progress)',slug:'agrifarm'},
+  {name:'MySQL',level:'Practiced',evidence:'AgriFarm (in progress)',slug:'agrifarm'},
+  {name:'PyTorch',level:'Learning',evidence:'Listed on his résumé; no project on this site yet'},
+  {name:'OpenCV',level:'Learning',evidence:'Listed on his résumé; no project on this site yet'},
+  {name:'NumPy',level:'Learning',evidence:'Listed on his résumé; no project on this site yet'},
+  {name:'Pandas',level:'Learning',evidence:'Listed on his résumé; no project on this site yet'},
+  {name:'Gradio',level:'Learning',evidence:'Listed on his résumé; no project on this site yet'},
+  {name:'Google Colab',level:'Learning',evidence:'Listed on his résumé; no project on this site yet'},
+  {name:'C++',level:'Learning',evidence:'Listed on his résumé; no project on this site yet'},
 ]
+export const skillLevels: { level: SkillLevel; meaning: string }[] = [
+  {level:'Used in project',meaning:'Applied in a project shown on this site.'},
+  {level:'Practiced',meaning:'Exercised in a lab, coursework or a project still in progress.'},
+  {level:'Learning',meaning:'Being learned. No project evidence on this site yet.'},
+]
+export const focusAreas = [
+  {name:'Machine learning',evidence:'Internship labs'},
+  {name:'Computer vision',evidence:'Defect detection capstone'},
+  {name:'Deep learning',evidence:'ResNet18 capstone'},
+  {name:'Communication',evidence:'IBM SkillsBuild credential'},
+]
+export const resume = { available: false, status: 'Updated PDF coming soon', note: 'The earlier résumé PDF has been taken down because its internship details were out of date. An updated PDF will be linked here once it is supplied.' }
 export const marquee = 'AI & Machine Learning · Python & C/C++ · Computer Vision & Deep Learning · IoT Enthusiast · Mysuru, India'

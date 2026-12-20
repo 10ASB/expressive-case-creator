@@ -11,7 +11,18 @@ export const projectGroups: { id: ProjectGroup; title: string; note: string }[] 
   { id: 'progress', title: 'In development', note: 'Unfinished work — not deployed products.' },
   { id: 'coursework', title: 'Labs, coursework & concepts', note: 'Practice exercises and idea-stage work, kept separate from flagship projects.' },
 ]
-export type Project = { slug: string; status: ProjectStatus; group: ProjectGroup; built: string; stack: string[]; name: string; tagline: string; category: string; year: string; image: string; role: string; duration: string; problem: string; research: string; solution: string; outcome: string; githubUrl?: string; liveUrl?: string }
+export type ProjectDetails = {
+  statusNote?: string
+  workflow?: { step: string; text: string }[]
+  split?: { label: string; count: number }[]
+  metrics?: { label: string; value: string; scope: string }[]
+  caveat?: string
+  roles?: { name: string; access: string }[]
+  modules?: string[]
+  modulesNote?: string
+  slots?: { title: string; note: string }[]
+}
+export type Project = { contribution?: string; challenges?: string; details?: ProjectDetails; slug: string; status: ProjectStatus; group: ProjectGroup; built: string; stack: string[]; name: string; tagline: string; category: string; year: string; image: string; role: string; duration: string; problem: string; research: string; solution: string; outcome: string; githubUrl?: string; liveUrl?: string }
 export const portfolioProjects: Project[] = [
   {
     slug:'defect-detection-capstone', status:'Completed', group:'flagship', name:'Delivery Defect Detection Capstone',
@@ -23,6 +34,26 @@ export const portfolioProjects: Project[] = [
     research:'Dataset: MVTec bottle images, split 204 for training, 44 for validation and 44 for testing.',
     solution:'ResNet18 with its final layer modified for the task, trained for 10 epochs with a learning rate of 1e-4.',
     outcome:'Reported project results: test accuracy 1.0 and anomaly recall 1.0 on the 44-image test split. These are results reported for this project on a small test set, not a guarantee of real-world performance.',
+    details:{
+      statusNote:'Completed capstone. The repository, confusion matrix and prediction images have not been supplied yet.',
+      workflow:[
+        {step:'Dataset',text:'MVTec bottle dataset images.'},
+        {step:'Split',text:'204 training / 44 validation / 44 test images.'},
+        {step:'Model',text:'ResNet18 with a modified final layer.'},
+        {step:'Training',text:'10 epochs at a learning rate of 1e-4.'},
+        {step:'Evaluation',text:'Accuracy and anomaly recall reported on the 44-image test set.'},
+      ],
+      split:[{label:'Train',count:204},{label:'Validation',count:44},{label:'Test',count:44}],
+      metrics:[
+        {label:'Reported test accuracy',value:'1.0',scope:'On the 44-image test set'},
+        {label:'Reported anomaly recall',value:'1.0',scope:'On the 44-image test set'},
+      ],
+      caveat:'These are reported results on a small 44-image test set. They are not a guarantee of real-world performance. How the split was made and how the evaluation was run have not been supplied, so no further claims are made about them.',
+      slots:[
+        {title:'Confusion matrix',note:'Artifact not supplied yet'},
+        {title:'Prediction gallery',note:'Artifact not supplied yet'},
+      ],
+    },
   },
   {
     slug: 'delay-calculator', status:"Completed", group:"flagship", built:"An interactive calculator that computes and visualizes transmission, propagation and processing delay across a network path.", stack:["HTML", "Netlify"], name: 'Network Delay Calculator',
@@ -48,7 +79,7 @@ export const portfolioProjects: Project[] = [
     slug:'mysore-city-bus', status:"In Progress", group:"progress", built:"A frontend-only prototype: landing page, route search form and a demo journey response. No real transit data.", stack:["HTML5", "CSS3", "JavaScript"],name:'Mysore City Bus Information System',tagline:'Frontend prototype for a Mysuru transit explorer — route discovery, stops, timings and fares UI (demo data only).',category:'Web development',year:'2024',image:'/project-bus.svg',role:'Student project concept',duration:'Frontend prototype',problem:'Residents, students, visitors and daily commuters need a simple way to explore public transportation information in Mysuru.',research:'Per the project plan: next steps are collecting and verifying official route, stop, schedule and fare data, storing it in a structured JSON file or database, then implementing route matching on verified route/stop relationships.',solution:'A responsive frontend prototype built with HTML5, CSS3 and vanilla JavaScript — landing page, route search form with location suggestions, a demo journey response with input validation, and sections for route discovery, bus stops, timings and fares. No build tools required. The full concept also envisioned helping visitors discover places to visit in Mysuru, live bus location tracking, and bus ticket buying/booking — none of these are built in the repository.',outcome:'Frontend prototype only — it does NOT include verified bus routes, official timetables, fare data, a backend, or live tracking. The demo response is not travel guidance; data must be verified with official transport sources before being shown as real. Concept timeline: Akshay recalls developing the concept in 2024; later feature similarities in travel apps are not proof of direct influence or implementation.',githubUrl:'https://github.com/10ASB/Mysore-City-Bus-Info',
   },
   {
-    slug:'speak-easy-global', status:"In Progress", group:"progress", built:"A voice-to-text conversion app supporting 60+ languages, still being built.", stack:[],name:'Speak Easy Global',tagline:'Voice-to-text conversion app supporting 60+ languages.',category:'Artificial intelligence',year:'',image:voiceImage.url,role:'',duration:'',problem:'Turning speech into text across many languages is hard to find in one simple tool.',research:'',solution:'A voice-to-text conversion app that supports 60+ languages.',outcome:'An in-progress build Akshay is currently working on.',
+    slug:'speak-easy-global', status:"In Progress", group:"progress", built:"A voice-to-text conversion app supporting 60+ languages, still being built.", stack:[],name:'Speak Easy Global',tagline:'Voice-to-text conversion app supporting 60+ languages.',category:'Artificial intelligence',year:'',image:voiceImage.url,role:'',duration:'',problem:'Turning speech into text across many languages is hard to find in one simple tool.',research:'',solution:'A voice-to-text conversion app that supports 60+ languages.',outcome:'An in-progress build Akshay is currently working on.',githubUrl:'https://github.com/10ASB/speak-easy-global',
   },
   {
     slug:'quiz-building-application', status:"Completed", group:"flagship", built:"A responsive web quiz platform with a built-in timer and automatic score tracking.", stack:["Web"],name:'Quiz Building Application',tagline:'Interactive tests with built-in timers and automatic score tracking.',category:'Web development',year:'',image:'/project-quiz.svg',role:'',duration:'',problem:'Test-taking needs clear time limits and consistent score tracking.',research:'',solution:'A responsive web-based quiz platform featuring a built-in timer and automatic score tracking.',outcome:'An interactive and fair test-taking experience described in Akshay’s résumé.',
@@ -79,7 +110,7 @@ export const portfolioProjects: Project[] = [
   },
   {
     slug:'ittige', status:"Concept", group:"coursework", built:"A business concept and presentation, prepared as part of a student team. Nothing manufactured or tested.", stack:[],name:'Ittige — Turning Mysuru’s plastic waste into bricks',tagline:'Proposed social enterprise concept: plastic packaging film + sand → pavers and solid blocks for non-structural uses.',category:'Social Entrepreneurship · Sustainability',year:'',image:ittigeImage,
-    role:'Student team member · business concept & presentation contributor',duration:'Proposed concept — not launched',
+    role:'Student team member · business concept & presentation contributor',contribution:'Student team member who contributed to the business concept and the presentation.',duration:'Proposed concept — not launched',
     problem:'Low-value plastic packaging film in Mysuru is rarely recycled and ends up as waste. Ittige is a social and environmental mission: give that plastic a second life in a circular economy.',
     research:'The business plan is a set of assumptions to validate. In the base-case model, conventional clay bricks currently look cheaper, so pricing, costs and demand still need to be proven.',
     solution:'Collect low-value plastic film and combine it with sand to make pavers and solid blocks for non-structural uses, subject to lab testing and regulatory approvals. The business model pairs waste collection with block sales, starting pilot-first.',
@@ -97,13 +128,28 @@ export const portfolioProjects: Project[] = [
   },
   {
     slug:'agrifarm', status:'In Progress', group:'progress', name:'AgriFarm',
-    tagline:'Multi-role agriculture management app with admin and farmer roles (in development).',
-    built:'A multi-role web app with separate admin and farmer roles, currently in development.',
-    stack:['Flask','MySQL','HTML','CSS','JavaScript'],
+    tagline:'Multi-role Admin / Farmer agriculture-management web application (in progress — not deployed).',
+    built:'A multi-role agriculture-management web application with Admin and Farmer roles. It is in progress and not deployed.',
+    stack:['Python','Flask','MySQL','HTML','CSS','JavaScript'],
     category:'Web development', year:'', image:'/project-agrifarm.svg', role:'', duration:'In development',
     problem:'Agriculture management involves both administrators and farmers, who need different views of the same information.',
-    research:'', solution:'A Flask and MySQL application with an HTML/CSS/JavaScript frontend and multi-role (admin / farmer) access.',
-    outcome:'In development — not a deployed product. No public link yet.',
+    research:'', solution:'A Python Flask and MySQL application with an HTML/CSS/JavaScript frontend. Scope: the Admin can view all records, while each farmer sees their own records. Modules in scope: pesticides, crop market prices, land survey, weather (live + manual), tools list and labour records.',
+    outcome:'In progress — not deployed. No results to report yet, and no public link.',
+    details:{
+      statusNote:'In Progress — not deployed. Nothing on this page is presented as a working screen or module.',
+      roles:[
+        {name:'Admin',access:'Can view all records.'},
+        {name:'Farmer',access:'Sees only their own records.'},
+      ],
+      modules:['Pesticides','Crop market prices','Land survey','Weather (live + manual)','Tools list','Labour records'],
+      modulesNote:'Planned / in scope. None of these is confirmed as working yet.',
+      slots:[
+        {title:'Admin dashboard',note:'Preview / screenshot not supplied'},
+        {title:'Farmer dashboard',note:'Preview / screenshot not supplied'},
+        {title:'MySQL schema / ERD',note:'Preview / screenshot not supplied'},
+        {title:'Module screenshots',note:'Preview / screenshot not supplied'},
+      ],
+    },
   },
   {
     slug:'synapses-tech-club-website', status:'In Progress', group:'progress', name:'Synapses Tech Club Website',
@@ -133,3 +179,26 @@ export const portfolioProjects: Project[] = [
     outcome:'Concept only — not built or deployed.',
   },
 ]
+
+/** Featured projects, in display order: the lead technical case study first. */
+export const featuredSlugs = ['defect-detection-capstone', 'agrifarm', 'delay-calculator', 'ai-chat-bot', 'quiz-building-application'] as const
+export const isFeatured = (p: Pick<Project, 'slug'>) => (featuredSlugs as readonly string[]).includes(p.slug)
+export const NOT_PROVIDED = 'Details to be added'
+export const NO_LINK = 'Not available yet'
+const visualKinds: Record<string, string> = {
+  'delay-calculator': 'Screenshot of the live tool',
+  'ai-chat-bot': 'Screenshot of the GitHub repository page, not of the app',
+  'systems-foundations': 'Screenshot of the GitHub repository page',
+  'speak-easy-global': 'Preview image supplied by Akshay — not a verified screenshot',
+}
+/** Honest label for a project's picture; anything not listed is concept artwork. */
+export function visualLabel(p: Pick<Project, 'slug' | 'image'>): string {
+  if (p.image.startsWith('data:')) return 'Image added in this session preview'
+  return visualKinds[p.slug] ?? 'Concept illustration — placeholder artwork, not a screenshot'
+}
+export const isConceptArt = (p: Pick<Project, 'slug' | 'image'>) => !p.image.startsWith('data:') && !(p.slug in visualKinds)
+/** Screenshot slots shown on a case study until genuine assets are supplied. */
+export function screenshotSlots(p: Project): { title: string; note: string }[] {
+  if (p.details?.slots) return p.details.slots
+  return p.slug === 'delay-calculator' ? [] : [{ title: 'Project screenshots', note: 'Screenshots not supplied yet' }]
+}

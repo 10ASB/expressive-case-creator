@@ -12,10 +12,14 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as AssistantRouteImport } from './routes/assistant'
+import { Route as CertificationsRouteImport } from './routes/certifications'
 import { Route as ContactRouteImport } from './routes/contact'
+import { Route as ExperienceRouteImport } from './routes/experience'
+import { Route as ResumeRouteImport } from './routes/resume'
 import { Route as SkillsRouteImport } from './routes/skills'
 import { Route as WorkIndexRouteImport } from './routes/work.index'
 import { Route as WorkSlugRouteImport } from './routes/work.$slug'
+import { Route as WorkOtherRouteImport } from './routes/work.other'
 import { Route as ApiPublicJarvisRouteImport } from './routes/api.public.jarvis'
 
 const IndexRoute = IndexRouteImport.update({
@@ -33,9 +37,24 @@ const AssistantRoute = AssistantRouteImport.update({
   path: '/assistant',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CertificationsRoute = CertificationsRouteImport.update({
+  id: '/certifications',
+  path: '/certifications',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ContactRoute = ContactRouteImport.update({
   id: '/contact',
   path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ExperienceRoute = ExperienceRouteImport.update({
+  id: '/experience',
+  path: '/experience',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResumeRoute = ResumeRouteImport.update({
+  id: '/resume',
+  path: '/resume',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SkillsRoute = SkillsRouteImport.update({
@@ -53,6 +72,11 @@ const WorkSlugRoute = WorkSlugRouteImport.update({
   path: '/work/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const WorkOtherRoute = WorkOtherRouteImport.update({
+  id: '/work/other',
+  path: '/work/other',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicJarvisRoute = ApiPublicJarvisRouteImport.update({
   id: '/api/public/jarvis',
   path: '/api/public/jarvis',
@@ -63,9 +87,13 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/assistant': typeof AssistantRoute
+  '/certifications': typeof CertificationsRoute
   '/contact': typeof ContactRoute
+  '/experience': typeof ExperienceRoute
+  '/resume': typeof ResumeRoute
   '/skills': typeof SkillsRoute
   '/work/$slug': typeof WorkSlugRoute
+  '/work/other': typeof WorkOtherRoute
   '/work/': typeof WorkIndexRoute
   '/api/public/jarvis': typeof ApiPublicJarvisRoute
 }
@@ -73,9 +101,13 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/assistant': typeof AssistantRoute
+  '/certifications': typeof CertificationsRoute
   '/contact': typeof ContactRoute
+  '/experience': typeof ExperienceRoute
+  '/resume': typeof ResumeRoute
   '/skills': typeof SkillsRoute
   '/work/$slug': typeof WorkSlugRoute
+  '/work/other': typeof WorkOtherRoute
   '/work': typeof WorkIndexRoute
   '/api/public/jarvis': typeof ApiPublicJarvisRoute
 }
@@ -84,9 +116,13 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/assistant': typeof AssistantRoute
+  '/certifications': typeof CertificationsRoute
   '/contact': typeof ContactRoute
+  '/experience': typeof ExperienceRoute
+  '/resume': typeof ResumeRoute
   '/skills': typeof SkillsRoute
   '/work/$slug': typeof WorkSlugRoute
+  '/work/other': typeof WorkOtherRoute
   '/work/': typeof WorkIndexRoute
   '/api/public/jarvis': typeof ApiPublicJarvisRoute
 }
@@ -96,9 +132,13 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/assistant'
+    | '/certifications'
     | '/contact'
+    | '/experience'
+    | '/resume'
     | '/skills'
     | '/work/$slug'
+    | '/work/other'
     | '/work/'
     | '/api/public/jarvis'
   fileRoutesByTo: FileRoutesByTo
@@ -106,9 +146,13 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/assistant'
+    | '/certifications'
     | '/contact'
+    | '/experience'
+    | '/resume'
     | '/skills'
     | '/work/$slug'
+    | '/work/other'
     | '/work'
     | '/api/public/jarvis'
   id:
@@ -116,9 +160,13 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/assistant'
+    | '/certifications'
     | '/contact'
+    | '/experience'
+    | '/resume'
     | '/skills'
     | '/work/$slug'
+    | '/work/other'
     | '/work/'
     | '/api/public/jarvis'
   fileRoutesById: FileRoutesById
@@ -127,9 +175,13 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
   AssistantRoute: typeof AssistantRoute
+  CertificationsRoute: typeof CertificationsRoute
   ContactRoute: typeof ContactRoute
+  ExperienceRoute: typeof ExperienceRoute
+  ResumeRoute: typeof ResumeRoute
   SkillsRoute: typeof SkillsRoute
   WorkSlugRoute: typeof WorkSlugRoute
+  WorkOtherRoute: typeof WorkOtherRoute
   WorkIndexRoute: typeof WorkIndexRoute
   ApiPublicJarvisRoute: typeof ApiPublicJarvisRoute
 }
@@ -157,11 +209,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AssistantRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/certifications': {
+      id: '/certifications'
+      path: '/certifications'
+      fullPath: '/certifications'
+      preLoaderRoute: typeof CertificationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/contact': {
       id: '/contact'
       path: '/contact'
       fullPath: '/contact'
       preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/experience': {
+      id: '/experience'
+      path: '/experience'
+      fullPath: '/experience'
+      preLoaderRoute: typeof ExperienceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/resume': {
+      id: '/resume'
+      path: '/resume'
+      fullPath: '/resume'
+      preLoaderRoute: typeof ResumeRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/skills': {
@@ -185,6 +258,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WorkSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/work/other': {
+      id: '/work/other'
+      path: '/work/other'
+      fullPath: '/work/other'
+      preLoaderRoute: typeof WorkOtherRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/jarvis': {
       id: '/api/public/jarvis'
       path: '/api/public/jarvis'
@@ -199,9 +279,13 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   AssistantRoute: AssistantRoute,
+  CertificationsRoute: CertificationsRoute,
   ContactRoute: ContactRoute,
+  ExperienceRoute: ExperienceRoute,
+  ResumeRoute: ResumeRoute,
   SkillsRoute: SkillsRoute,
   WorkSlugRoute: WorkSlugRoute,
+  WorkOtherRoute: WorkOtherRoute,
   WorkIndexRoute: WorkIndexRoute,
   ApiPublicJarvisRoute: ApiPublicJarvisRoute,
 }
