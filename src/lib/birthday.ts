@@ -18,8 +18,10 @@ export function isBirthdayInIndia(date: Date = new Date()): boolean {
   return Number(parts.find(p => p.type === 'month')?.value) === 10 && Number(parts.find(p => p.type === 'day')?.value) === 9
 }
 export const birthdayPalette = { core: '#FFD700', accent: '#ED1D24', boost: 1.8 }
+/** Non-birthday readout; also the server-rendered first paint, so it never reads the URL. */
+export const standardTelemetry = { label: 'ARC REACTOR / MARK ASB', status: 'CORE STABLE', detail: 'AI · ML · VISION', birthday: false }
 export function reactorTelemetry(date: Date = new Date()) {
   return isBirthday(date)
     ? { label: 'ARC REACTOR / MARK ASB', status: 'PROTOCOL: ASB-10 ENGAGED', detail: 'OVERCHARGE: 200% (OCTOBER 09 BIRTHDAY)', birthday: true }
-    : { label: 'ARC REACTOR / MARK ASB', status: 'CORE STABLE', detail: 'AI · ML · VISION', birthday: false }
+    : standardTelemetry
 }

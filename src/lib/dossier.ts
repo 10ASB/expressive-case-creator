@@ -1,9 +1,9 @@
 import resume from '@/assets/resume.pdf.asset.json'
 export const resumeUrl = resume.url
 export const dossier = {
-  title: 'AI & Machine Learning Undergraduate',
+  title: 'Artificial Intelligence & Machine Learning student · 5th semester',
   location: 'Mysuru, Karnataka, India',
-  summary: 'Motivated AI & ML undergraduate with hands-on experience in software development, AI and IoT projects. A tech enthusiast who loves exploring new ideas and a wide range of interests. Passionate about Python, problem-solving, and building practical applications.',
+  summary: 'Artificial Intelligence and Machine Learning student at MUSE, University of Mysore, currently in his 5th semester, with hands-on experience in software development, AI and IoT projects. A tech enthusiast who loves exploring new ideas and a wide range of interests. Passionate about Python, problem-solving, and building practical applications.',
   personal: {
     favouriteFoods: ['Pizza', 'Paneer biryani', 'Ice cream'],
     favouriteSubject: 'Maths',
@@ -19,15 +19,15 @@ export const dossier = {
     ],
   },
   education: [
-    {year:'2024 — 2028', name:'Mysore University School of Engineering', degree:'B.E. Artificial Intelligence & Machine Learning'},
+    {year:'2024 — 2028', name:'Mysore University School of Engineering (MUSE), University of Mysore', degree:'B.E. Artificial Intelligence & Machine Learning · currently 5th semester'},
     {year:'2024',name:'Sharada Vidya Mandir PU College',degree:'Pre-University Course'},
     {year:'2022',name:'DAV Public School',degree:'Secondary School Leaving Certificate'},
   ],
-  experience: {role:'Machine Learning Intern', company:'Bluemind Solution Pvt. Ltd.', period:'03 August 2026 — 28 August 2026', location:'Mysuru, Karnataka', status:'Completed', description:'Completed a four-week internship, gaining practical industry exposure and hands-on learning during the internship.'},
-  availability: 'His first internship (Bluemind Solution, August 2026) is complete, and he is now available for his next internship opportunity.',
+  experience: {role:'Intern · Internship-I (21INT58)', company:'Bluemind Solutions Pvt. Ltd.', period:'3-month offline internship', location:'Mysuru, Karnataka', status:'Completed', description:'A 3-month offline internship (Internship-I, 21INT58), gaining practical industry exposure and hands-on learning during the internship.'},
+  availability: 'His first internship (Bluemind Solutions, Mysuru) is complete, and he is now available for his next internship opportunity.',
   extracurriculars: {
     workshops: ['AWS', 'LinkedIn', 'Be10X'],
-    club: "Member of his college's Synapse club.",
+    club: "Member of his college's Synapses Tech Club.",
     hackathons: 'Attended multiple hackathons.',
     sports: ['Badminton', 'Cricket', 'Basketball', 'Swimming', 'Hiking/Trekking'],
     pursuits: ['Fitness', 'Composing music', 'Gaming (COD, Garena, and many more)', 'Artist — multiple creative artworks made at home'],

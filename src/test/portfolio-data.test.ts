@@ -24,11 +24,11 @@ describe('Real portfolio content', () => {
     expect(dossier.extracurriculars.details).toContain('not entries from the résumé PDF')
   })
   it('contains five real projects and only the supplied repository links', () => {
-    expect(portfolioProjects.map(p => p.slug)).toEqual(['delay-calculator', 'ai-chat-bot', 'mysore-city-bus','speak-easy-global','quiz-building-application','delivery-delay-prediction','boosting-hyperparameter-tuning','unsupervised-learning-dimensionality-reduction','ittige','systems-foundations'])
+    expect(portfolioProjects.map(p => p.slug)).toEqual(['defect-detection-capstone','delay-calculator', 'ai-chat-bot', 'mysore-city-bus','speak-easy-global','quiz-building-application','delivery-delay-prediction','boosting-hyperparameter-tuning','unsupervised-learning-dimensionality-reduction','ittige','systems-foundations','agrifarm','synapses-tech-club-website','synapses-connect','casal-designer'])
     for (const project of portfolioProjects.filter(p=>p.githubUrl)) expect(project.githubUrl).toMatch(/^https:\/\/github\.com\/10ASB\//)
-    expect(portfolioProjects[0]?.liveUrl).toBe('https://delayclac.netlify.app/')
-    expect(portfolioProjects[4]?.research).toBe('')
-    expect(portfolioProjects[2]?.githubUrl).toBe('https://github.com/10ASB/Mysore-City-Bus-Info')
+    expect(portfolioProjects.find(p=>p.slug==='delay-calculator')?.liveUrl).toBe('https://delayclac.netlify.app/')
+    expect(portfolioProjects.find(p=>p.slug==='quiz-building-application')?.research).toBe('')
+    expect(portfolioProjects.find(p=>p.slug==='mysore-city-bus')?.githubUrl).toBe('https://github.com/10ASB/Mysore-City-Bus-Info')
     expect(identity.email).toBe('akshaysbharadwaj1@gmail.com')
     expect(identity.instagram).toBe('https://www.instagram.com/iixakshay/')
   })
@@ -71,9 +71,11 @@ import { dossier as d2 } from '@/lib/dossier'
 import { test as t2, expect as e2 } from 'vitest'
 t2('first internship completed and available for next', () => {
   e2(d2.experience.status).toBe('Completed')
-  e2(d2.experience.company).toBe('Bluemind Solution Pvt. Ltd.')
-  e2(d2.experience.period).toBe('03 August 2026 — 28 August 2026')
+  e2(d2.experience.company).toBe('Bluemind Solutions Pvt. Ltd.')
+  e2(d2.experience.period).toBe('3-month offline internship')
   e2(d2.experience.description).toContain('practical industry exposure')
+  e2(d2.experience.description).toContain('Internship-I, 21INT58')
+  e2(JSON.stringify(d2.experience)).not.toMatch(/full-time|employee|engineer/i)
   e2(d2.experience.description).not.toMatch(/defect|vision|transfer learning|quality inspection|deep learning/i)
   e2(d2.availability).toMatch(/available for his next internship/)
   e2(d2.extracurriculars.creative).toContain('Singing')
@@ -113,4 +115,41 @@ t2('LinkedIn event entry stays concise: participation only, no personal or compa
   const prompt = buildJarvisPrompt()
   e2(prompt).toContain("participated in 'Sales Connect on Tour — Mysore'")
   e2(prompt).not.toMatch(/booklet|bag/i)
+})
+
+t2('every project has an honest status, a built summary and a stack list', () => {
+  for (const p of portfolioProjects) {
+    e2(['Completed', 'In Progress', 'Concept']).toContain(p.status)
+    e2(p.problem.length).toBeGreaterThan(0)
+    e2(p.built.length).toBeGreaterThan(0)
+    e2(Array.isArray(p.stack)).toBe(true)
+  }
+  const status = (slug: string) => portfolioProjects.find(p => p.slug === slug)?.status
+  e2(status('agrifarm')).toBe('In Progress')
+  e2(status('casal-designer')).toBe('Concept')
+  e2(status('ittige')).toBe('Concept')
+  e2(status('delivery-delay-prediction')).toBe('In Progress')
+  for (const p of portfolioProjects.filter(p => p.status !== 'Completed')) {
+    e2(p.liveUrl).toBeUndefined()
+    e2(p.group).not.toBe('flagship')
+  }
+  for (const slug of ['agrifarm', 'synapses-tech-club-website', 'synapses-connect', 'casal-designer', 'defect-detection-capstone']) {
+    const p = portfolioProjects.find(x => x.slug === slug)!
+    e2(p.githubUrl).toBeUndefined()
+    e2(p.liveUrl).toBeUndefined()
+    e2(p.year).toBe('')
+  }
+})
+t2('defect detection capstone states the supplied setup and frames metrics as reported results', () => {
+  const p = portfolioProjects.find(x => x.slug === 'defect-detection-capstone')!
+  const all = JSON.stringify(p)
+  e2(p.status).toBe('Completed')
+  e2(all).toContain('MVTec bottle')
+  e2(all).toContain('ResNet18')
+  e2(all).toContain('10 epochs')
+  e2(all).toContain('1e-4')
+  e2(all).toContain('204')
+  e2(p.outcome).toContain('test accuracy 1.0 and anomaly recall 1.0')
+  e2(p.outcome).toContain('not a guarantee of real-world performance')
+  e2(all).not.toMatch(/production|deployed|state-of-the-art|PyTorch/i)
 })

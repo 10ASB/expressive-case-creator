@@ -728,3 +728,23 @@ body::after { content:''; position:fixed; inset:0; pointer-events:none; z-index:
 @keyframes flat-reactor-spin{to{transform:rotate(360deg)}}
 @media (max-width:640px){.flat-reactor{justify-content:center;padding:0;align-items:flex-end;padding-bottom:4rem}.flat-reactor svg{width:60vw;opacity:.5}}
 @media (prefers-reduced-motion:reduce){.flat-reactor svg{animation:none}}
+
+.project-group + .project-group{margin-top:64px;}
+.project-group-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;border-bottom:1px solid var(--border);padding-bottom:12px;margin-bottom:26px;}
+.project-group-head h3{font-family:var(--font-mono);font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--primary);}
+.project-group-head p{font-size:11px;color:var(--muted-foreground);}
+.project-item{display:flex;flex-direction:column;}
+.project-meta h4{font-size:18px;line-height:1.45;font-weight:500;overflow-wrap:anywhere;}
+.status-badge{align-self:flex-start;display:inline-flex;align-items:center;gap:7px;margin:16px 8px 0;padding:5px 10px;border:1px solid currentColor;border-radius:2px;font-family:var(--font-mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted-foreground);}
+.status-badge i{width:6px;height:6px;border-radius:50%;background:currentColor;}
+.status-badge.status-completed{color:var(--primary);}
+.status-badge.status-in-progress{color:var(--scene-highlight,var(--foreground));}
+.project-brief{margin:16px 8px 0;display:grid;gap:12px;}
+.project-brief dt{font-family:var(--font-mono);font-size:8px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted-foreground);}
+.project-brief dd{font-size:12px;line-height:1.7;margin-top:3px;}
+.stack-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px;}
+.stack-chips li{border:1px solid var(--border);padding:2px 8px;font-family:var(--font-mono);font-size:9px;border-radius:2px;}
+.project-tags{margin-top:auto;padding-top:14px;}
+.project-brief + .project-tags{margin-top:20px;}
+.project-tags a{display:flex;gap:5px;align-items:center;color:var(--primary);}
+.project-tags a:focus-visible,.project-card-link:focus-visible{outline:2px solid var(--primary);outline-offset:3px;}
