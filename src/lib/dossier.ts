@@ -23,7 +23,7 @@ export const dossier = {
     {year:'2024',name:'Sharada Vidya Mandir PU College',degree:'Pre-University Course'},
     {year:'2022',name:'DAV Public School',degree:'Secondary School Leaving Certificate'},
   ],
-  experience: {role:'Intern · Internship-I (21INT58)', company:'Bluemind Solutions Pvt. Ltd.', period:'3-month offline internship', location:'Mysuru, Karnataka', status:'Completed', description:'A 3-month offline internship (Internship-I, 21INT58), gaining practical industry exposure and hands-on learning during the internship.'},
+  experience: {role:'Intern · Internship-I (21INT58)', company:'Bluemind Solutions Pvt. Ltd.', period:'4-week offline internship', location:'Mysuru, Karnataka', status:'Completed', description:'A 4-week offline internship (Internship-I, 21INT58), gaining practical industry exposure and hands-on learning during the internship.'},
   availability: 'His first internship (Bluemind Solutions, Mysuru) is complete, and he is now available for his next internship opportunity.',
   extracurriculars: {
     workshops: ['AWS', 'LinkedIn', 'Be10X'],

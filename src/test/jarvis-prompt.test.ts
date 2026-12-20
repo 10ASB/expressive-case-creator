@@ -70,6 +70,16 @@ describe('J.A.R.V.I.S. pursuit facts (Thor chapter)', () => {
 })
 
 describe('J.A.R.V.I.S. internship ML lab knowledge', () => {
+  it('uses the corrected four-week offline internship without exact dates', () => {
+    const prompt = buildJarvisPrompt()
+    expect(prompt).toContain('4-week offline internship at Bluemind Solutions Pvt. Ltd., Mysuru (Internship-I, 21INT58)')
+    expect(prompt).not.toMatch(/(?:3|three)[- ]months?/i)
+    expect(dossier.experience.period).toBe('4-week offline internship')
+    expect(dossier.experience.description).toContain('4-week offline internship (Internship-I, 21INT58)')
+    expect(JSON.stringify(dossier.experience)).not.toMatch(/2026|August|\b(?:03|28)\b/)
+    expect(dossier.experience.status).toBe('Completed')
+  })
+
   it('knows XGBoost/Optuna, PCA/clustering and keeps the delivery app caveat', () => {
     const prompt = buildJarvisPrompt()
     expect(prompt).toContain('XGBoost randomized search and Optuna')

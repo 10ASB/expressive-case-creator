@@ -72,7 +72,7 @@ import { test as t2, expect as e2 } from 'vitest'
 t2('first internship completed and available for next', () => {
   e2(d2.experience.status).toBe('Completed')
   e2(d2.experience.company).toBe('Bluemind Solutions Pvt. Ltd.')
-  e2(d2.experience.period).toBe('3-month offline internship')
+  e2(d2.experience.period).toBe('4-week offline internship')
   e2(d2.experience.description).toContain('practical industry exposure')
   e2(d2.experience.description).toContain('Internship-I, 21INT58')
   e2(JSON.stringify(d2.experience)).not.toMatch(/full-time|employee|engineer/i)
