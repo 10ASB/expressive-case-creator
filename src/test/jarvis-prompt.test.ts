@@ -70,13 +70,14 @@ describe('J.A.R.V.I.S. pursuit facts (Thor chapter)', () => {
 })
 
 describe('J.A.R.V.I.S. internship ML lab knowledge', () => {
-  it('uses the corrected four-week offline internship without exact dates', () => {
+  it('uses the four-week offline internship with the supplied role and dates only', () => {
     const prompt = buildJarvisPrompt()
     expect(prompt).toContain('4-week offline internship at Bluemind Solutions Pvt. Ltd., Mysuru (Internship-I, 21INT58)')
     expect(prompt).not.toMatch(/(?:3|three)[- ]months?/i)
     expect(dossier.experience.period).toBe('4-week offline internship')
     expect(dossier.experience.description).toContain('4-week offline internship (Internship-I, 21INT58)')
-    expect(JSON.stringify(dossier.experience)).not.toMatch(/2026|August|\b(?:03|28)\b/)
+    expect(prompt).toContain('as a Machine Learning Intern from 3 to 28 August 2026')
+    expect(prompt).toContain('never state any other duration, dates or job title')
     expect(dossier.experience.status).toBe('Completed')
   })
 

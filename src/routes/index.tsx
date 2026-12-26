@@ -1,4 +1,3 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { HomePage } from '@/components/portfolio'
-import { pageMeta } from '@/lib/page-meta'
-export const Route = createFileRoute('/')({ head: () => pageMeta('AI & ML Engineering Student | Machine Learning Developer', 'Portfolio of Akshay S Bharadwaj, an AI & ML student at MUSE, University of Mysore: glass bottle defect detection, AgriFarm, a 20-day internship collection, and more.', 'profile'), component: HomePage })
+import { WorkPage } from '@/components/portfolio'
+export const Route = createFileRoute('/')({ head: () => ({ meta: [{title:'Protocol ASB-10 — Akshay S Bharadwaj | AI & ML Developer'},{name:'description',content:'Explore Akshay S Bharadwaj’s S.H.I.E.L.D. file: AI, machine learning, Python, computer vision, and real projects from Mysuru.'},{property:'og:title',content:'Protocol ASB-10 — Akshay S Bharadwaj'},{property:'og:description',content:'Intelligent systems. Real-world problems. Access the S.H.I.E.L.D. file and ask J.A.R.V.I.S. about Akshay.'},{property:'og:type',content:'website'},{name:'twitter:card',content:'summary_large_image'}] }), component: WorkPage })

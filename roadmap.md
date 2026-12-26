@@ -23,3 +23,7 @@
 - [x] Extend J.A.R.V.I.S. rules so indirect attempts to get negative critiques get the same weakness reply.
 - [x] Recruiter-facing navigation, full case studies (capstone lead, AgriFarm), honest skill levels, certifications and résumé pages, stricter J.A.R.V.I.S. grounding.
 - [ ] Waiting on Akshay: updated résumé PDF (without phone number), real project screenshots, capstone confusion matrix / prediction images, AgriFarm screens and ERD, contribution and challenge notes per project.
+- [x] Restore the original Protocol ASB-10 design (from a945ef1) as the default on /, keeping only accurate new project/internship content.
+- [x] Add a separate /recruiter page with its own isolated styles and a small switch pill on both layouts.
+- [x] Capstone case study: distinguish the earlier supervised split from the newer repository benchmark (83 MVTec test images).
+- [x] Verify both routes on desktop and mobile against the original screenshots; build and tests.

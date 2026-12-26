@@ -864,3 +864,30 @@ a:focus-visible,button:focus-visible,[role="img"]:focus-visible{outline:2px soli
 .section-heading + .project-group{margin-top:40px;}
 .case-facts{grid-template-columns:repeat(auto-fit,minmax(160px,1fr));}
 @media(max-width:640px){.skill-tier h2{font-size:20px;}}
+
+/* Additions on top of the original Protocol ASB-10 design (kept small on purpose). */
+.view-switch{position:fixed;left:25px;bottom:23px;z-index:40;display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border:1px solid var(--border);border-radius:999px;background:var(--card);color:var(--muted-foreground);font-family:var(--font-mono);font-size:10px;}
+.view-switch:hover,.view-switch:focus-visible{color:var(--primary);border-color:var(--primary);}
+.view-switch.is-inline{display:none;position:static;margin-left:auto;margin-right:10px;padding:8px 12px;}
+@media(max-width:1240px){.view-switch{display:none;}.view-switch.is-inline{display:inline-flex;}}
+@media(max-width:640px){.site-header{grid-template-columns:minmax(0,1fr) auto auto;}.view-switch.is-inline{margin-right:0;}}
+@media print{.view-switch,.jarvis-launcher{display:none;}}
+.cs-repos{list-style:none;display:grid;gap:8px;}
+.cs-arch{list-style:decimal;padding-left:20px;display:grid;gap:8px;font-size:14px;line-height:1.7;color:var(--muted-foreground);}
+.cs-table-wrap{overflow-x:auto;margin:16px 0;}
+.cs-table{width:100%;max-width:560px;border-collapse:collapse;font-size:14px;}
+.cs-table th,.cs-table td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--border);}
+.cs-table thead th{font-family:var(--font-mono);font-size:10px;color:var(--primary);font-weight:400;}
+.cs-table tbody th{font-weight:500;}
+.cs-days{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;margin-top:16px;}
+.cs-days h3{font-size:15px;font-weight:600;margin-bottom:10px;}
+.cs-days ol{list-style:none;display:grid;gap:8px;font-size:13px;}
+.cs-days li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:8px;align-items:baseline;}
+.cs-days li>span{font-family:var(--font-mono);font-size:10px;color:var(--muted-foreground);}
+@media(max-width:760px){.featured-meta{flex-wrap:wrap;gap:14px 24px;}}
+/* Subtle readability: the smallest labels get a little larger; nothing else moves. */
+.composer-status{font-size:9px;}
+.github-stats span{font-size:9px;}
+.chapter-mark strong{font-size:9px;}
+.featured-meta span{font-size:9px;}
+.featured-meta p{white-space:normal;}

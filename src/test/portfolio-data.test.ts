@@ -24,7 +24,7 @@ describe('Real portfolio content', () => {
     expect(dossier.extracurriculars.details).toContain('not entries from the résumé PDF')
   })
   it('contains five real projects and only the supplied repository links', () => {
-    expect(portfolioProjects.map(p => p.slug)).toEqual(['defect-detection-capstone','delay-calculator', 'ai-chat-bot', 'mysore-city-bus','speak-easy-global','quiz-building-application','delivery-delay-prediction','boosting-hyperparameter-tuning','unsupervised-learning-dimensionality-reduction','ittige','systems-foundations','agrifarm','synapses-tech-club-website','synapses-connect','casal-designer'])
+    expect(portfolioProjects.map(p => p.slug)).toEqual(['defect-detection-capstone','delay-calculator','ai-chat-bot','mysore-city-bus','speak-easy-global','quiz-building-application','delivery-delay-prediction','boosting-hyperparameter-tuning','unsupervised-learning-dimensionality-reduction','ittige','systems-foundations','internship-20-day-collection','agrifarm','synapses-tech-club-website','synapses-connect','casal-designer'])
     for (const project of portfolioProjects.filter(p=>p.githubUrl)) expect(project.githubUrl).toMatch(/^https:\/\/github\.com\/10ASB\//)
     expect(portfolioProjects.find(p=>p.slug==='delay-calculator')?.liveUrl).toBe('https://delayclac.netlify.app/')
     expect(portfolioProjects.find(p=>p.slug==='quiz-building-application')?.research).toBe('')
@@ -73,9 +73,13 @@ t2('first internship completed and available for next', () => {
   e2(d2.experience.status).toBe('Completed')
   e2(d2.experience.company).toBe('Bluemind Solutions Pvt. Ltd.')
   e2(d2.experience.period).toBe('4-week offline internship')
-  e2(d2.experience.description).toContain('practical industry exposure')
+  e2(d2.experience.role).toBe('Machine Learning Intern')
+  e2(d2.experience.dates).toBe('3–28 August 2026')
+  e2(d2.experience.weeks.map(w => w.week)).toEqual(['Week 1', 'Week 2', 'Week 3', 'Week 4'])
+  e2(d2.experience.weeks[3]?.theme).toBe('FastAPI, Docker, MLflow & capstone')
+  e2(d2.experience.certificate).toContain('not supplied yet')
   e2(d2.experience.description).toContain('Internship-I, 21INT58')
-  e2(JSON.stringify(d2.experience)).not.toMatch(/full-time|employee|engineer/i)
+  e2(JSON.stringify(d2.experience)).not.toMatch(/full-time|employee|\bengineer\b/i)
   e2(d2.experience.description).not.toMatch(/defect|vision|transfer learning|quality inspection|deep learning/i)
   e2(d2.availability).toMatch(/available for his next internship/)
   e2(d2.extracurriculars.creative).toContain('Singing')
@@ -133,7 +137,7 @@ t2('every project has an honest status, a built summary and a stack list', () =>
     e2(p.liveUrl).toBeUndefined()
     e2(p.group).not.toBe('flagship')
   }
-  for (const slug of ['agrifarm', 'synapses-tech-club-website', 'synapses-connect', 'casal-designer', 'defect-detection-capstone']) {
+  for (const slug of ['agrifarm', 'synapses-tech-club-website', 'synapses-connect', 'casal-designer']) {
     const p = portfolioProjects.find(x => x.slug === slug)!
     e2(p.githubUrl).toBeUndefined()
     e2(p.liveUrl).toBeUndefined()
@@ -151,5 +155,13 @@ t2('defect detection capstone states the supplied setup and frames metrics as re
   e2(all).toContain('204')
   e2(p.outcome).toContain('test accuracy 1.0 and anomaly recall 1.0')
   e2(p.outcome).toContain('not a guarantee of real-world performance')
-  e2(all).not.toMatch(/production|deployed|state-of-the-art|PyTorch/i)
+  e2(all).not.toMatch(/production|deployed|state-of-the-art/i)
+  // The newer repository benchmark is kept apart from the earlier supervised split.
+  const b = p.details!.benchmark!
+  e2(b.rows.reduce((n, r) => n + r.total, 0)).toBe(83)
+  e2(b.rows).toEqual([{ group: 'Good', total: 20, flagged: 0 }, { group: 'Broken large', total: 20, flagged: 20 }, { group: 'Broken small', total: 22, flagged: 22 }, { group: 'Contamination', total: 21, flagged: 21 }])
+  e2(b.metrics).toContain('1.00 on this 83-image split')
+  e2(b.caveat).toContain('does not reproduce the earlier supervised split')
+  e2(b.caveat).toContain('No pixel-level localization metric was evaluated')
+  e2(p.repos!.map(r => r.url)).toEqual(['https://github.com/10ASB/day18-capstone-build', 'https://github.com/10ASB/day19-capstone-evaluation', 'https://github.com/10ASB/day20-final-demo'])
 })

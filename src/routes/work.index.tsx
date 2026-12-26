@@ -1,9 +1,4 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { ProjectsPage } from '@/components/portfolio'
+import { WorkPage } from '@/components/portfolio'
 import { pageMeta } from '@/lib/page-meta'
-export const Route = createFileRoute('/work/')({
-  validateSearch: (search: Record<string, unknown>): { status?: string } => (typeof search['status'] === 'string' ? { status: search['status'] } : {}),
-  head: () => pageMeta('Projects', 'All projects by Akshay S Bharadwaj, featured first: glass bottle defect detection, AgriFarm, delivery delay prediction and a 20-day AI/ML internship collection, each with an honest status.'),
-  component: WorkIndex,
-})
-function WorkIndex() { const { status } = Route.useSearch(); return status ? <ProjectsPage status={status}/> : <ProjectsPage/> }
+export const Route=createFileRoute('/work/')({head:()=>pageMeta('Featured Projects','Featured case studies by Akshay S Bharadwaj: a defect detection capstone, AgriFarm (in progress) and completed builds, each with an honest status label.'),component:()=> <WorkPage galleryOnly/>})

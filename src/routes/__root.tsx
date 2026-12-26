@@ -4,16 +4,19 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useRouterState,
   HeadContent,
   Scripts,
+  ClientOnly,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
+import { lazy, Suspense, useEffect, type ReactNode } from "react";
+const CinematicFx = lazy(() => import("@/components/cinematic-fx"));
+import { WebGLGuard } from "@/components/webgl-guard";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
-import { PortfolioProvider, SiteChrome } from "@/components/portfolio";
-import { ModeProvider, modeBootScript } from "@/lib/mode";
+import { PortfolioProvider, Header, Footer, ViewSwitch } from "@/components/portfolio";
 
 function NotFoundComponent() {
   return (
@@ -81,8 +84,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { name: "author", content: "Akshay S Bharadwaj" },
-      { name: "theme-color", content: "#0c0d10" },
-      { property: "og:site_name", content: "Akshay S Bharadwaj — Protocol ASB-10" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -91,10 +92,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
+      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" },
+      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700&family=Manrope:wght@400;500;600;650;700;750;800&display=swap" },
+      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" },
+      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700;800&display=swap" },
     ],
   }),
   shellComponent: RootShell,
@@ -105,9 +108,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en">
       <head>
-        <script dangerouslySetInnerHTML={{ __html: modeBootScript }} />
         <HeadContent />
       </head>
       <body>
@@ -120,11 +122,14 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  // The Recruiter page is a separate layout: none of the Protocol header, footer or effects render there.
+  const recruiter = useRouterState({ select: (s) => s.location.pathname.startsWith("/recruiter") });
+  if (recruiter) return <QueryClientProvider client={queryClient}><Outlet /></QueryClientProvider>;
 
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <ModeProvider><PortfolioProvider><SiteChrome><Outlet /></SiteChrome></PortfolioProvider></ModeProvider>
+      <PortfolioProvider><ClientOnly fallback={null}><WebGLGuard><Suspense fallback={null}><CinematicFx/></Suspense></WebGLGuard></ClientOnly><a href="#main-content" className="skip-link">Skip to content</a><Header /><main id="main-content" tabIndex={-1}><Outlet /></main><Footer /><Link to="/assistant" className="jarvis-launcher" aria-label="Open J.A.R.V.I.S. assistant"><span className="mini-reactor"/><span>J.A.R.V.I.S.</span><span className="signal-dot"/></Link><ViewSwitch/></PortfolioProvider>
     </QueryClientProvider>
   );
 }

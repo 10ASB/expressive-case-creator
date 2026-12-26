@@ -147,5 +147,5 @@ export const focusAreas = [
   {name:'Deep learning',evidence:'ResNet18 capstone'},
   {name:'Communication',evidence:'IBM SkillsBuild credential'},
 ]
-export const resume = { available: true, format: 'page', status: 'Preview on this site · save as PDF', note: 'This résumé is generated from the same verified details as the rest of the site. Use Download PDF to save it from your browser’s print dialog. The earlier PDF file was taken down because its details were out of date.' }
+export const resume = { available: false, status: 'Updated PDF coming soon', note: 'The earlier résumé PDF has been taken down because its internship details were out of date. An updated PDF will be linked here once it is supplied. Until then, the Recruiter view can be printed or saved as a PDF.' }
 export const marquee = 'AI & Machine Learning · Python & C/C++ · Computer Vision & Deep Learning · IoT Enthusiast · Mysuru, India'

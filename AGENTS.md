@@ -27,3 +27,5 @@
 - Keep case-study fields, placeholder slots, picture labels and skill evidence in the shared data modules and render every project through one CaseDetails component, so missing proof shows an honest label instead of invented content.
 - Keep the main navigation in one navItems list that a test matches against the route tree, so no menu entry can point at a missing page.
 - Play full-screen hero moves through one lazy-loaded, click-through R3F overlay (cinematic-fx) triggered by ChapterMark 'hero-fx' events, so sections stay lightweight and only one WebGL effect runs at a time.
+
+- Keep the Recruiter view as its own /recruiter route whose stylesheet is scoped under .rc and linked only by that route, with the root layout skipping the Protocol chrome there, so the Protocol design is never altered by it.

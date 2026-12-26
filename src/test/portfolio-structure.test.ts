@@ -25,6 +25,9 @@ describe('navigation', () => {
     const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } })
     for (const item of navItems) expect(router.matchRoutes(item.to).at(-1)?.routeId, item.to).not.toBe(rootRouteId)
     expect(router.matchRoutes('/work/other').at(-1)?.routeId).toBe('/work/other')
+    // The Recruiter view is its own route, not a mode of the Protocol pages.
+    expect(router.matchRoutes('/recruiter').at(-1)?.routeId).toBe('/recruiter')
+    expect(navItems.some(n => (n.to as string) === '/recruiter')).toBe(false)
     for (const p of portfolioProjects) expect(router.matchRoutes(`/work/${p.slug}`).at(-1)?.routeId).toBe('/work/$slug')
     expect(portfolioProjects.some(p => p.slug === 'other')).toBe(false)
   })
@@ -32,7 +35,7 @@ describe('navigation', () => {
 
 describe('project credibility', () => {
   it('leads the featured projects with the capstone, then AgriFarm', () => {
-    expect([...featuredSlugs]).toEqual(['defect-detection-capstone', 'agrifarm', 'delay-calculator', 'ai-chat-bot', 'quiz-building-application'])
+    expect([...featuredSlugs]).toEqual(['defect-detection-capstone', 'agrifarm', 'delivery-delay-prediction', 'internship-20-day-collection', 'synapses-tech-club-website'])
     for (const slug of featuredSlugs) expect(isFeatured(project(slug))).toBe(true)
     expect(isFeatured(project('ittige'))).toBe(false)
   })
@@ -41,11 +44,12 @@ describe('project credibility', () => {
       'https://github.com/10ASB/delay-calculator', 'https://github.com/10ASB/AI-CHAT-BOT', 'https://github.com/10ASB/Mysore-City-Bus-Info',
       'https://github.com/10ASB/speak-easy-global', 'https://github.com/10ASB/mini-project-1-build-polish-present',
       'https://github.com/10ASB/boosting-hyperparameter-tuning', 'https://github.com/10ASB/unsupervised-learning-dimensionality-reduction', 'https://github.com/10ASB/C-lang',
+      'https://github.com/10ASB/day18-capstone-build', 'https://github.com/10ASB/intern-akshay-aiml',
     ])
     const repos = portfolioProjects.flatMap(p => p.githubUrl ? [p.githubUrl] : [])
     expect(new Set(repos)).toEqual(known)
     expect(portfolioProjects.flatMap(p => p.liveUrl ? [p.liveUrl] : [])).toEqual(['https://delayclac.netlify.app/'])
-    for (const slug of ['defect-detection-capstone', 'agrifarm', 'quiz-building-application', 'synapses-tech-club-website', 'synapses-connect', 'casal-designer', 'ittige']) {
+    for (const slug of ['agrifarm', 'quiz-building-application', 'synapses-tech-club-website', 'synapses-connect', 'casal-designer', 'ittige']) {
       expect(project(slug).githubUrl).toBeUndefined()
       expect(project(slug).liveUrl).toBeUndefined()
     }
@@ -59,7 +63,7 @@ describe('project credibility', () => {
     expect(portfolioProjects.filter(p => p.contribution).map(p => p.slug)).toEqual(['ittige'])
   })
   it('labels illustrations as concept artwork and never as screenshots', () => {
-    for (const slug of ['defect-detection-capstone', 'agrifarm', 'quiz-building-application', 'mysore-city-bus', 'ittige', 'casal-designer']) {
+    for (const slug of ['agrifarm', 'quiz-building-application', 'mysore-city-bus', 'ittige', 'casal-designer']) {
       expect(isConceptArt(project(slug))).toBe(true)
       expect(visualLabel(project(slug))).toMatch(/placeholder artwork, not a screenshot/)
     }
@@ -84,7 +88,8 @@ describe('Delivery Defect Detection Capstone case study', () => {
     expect(d.caveat).toContain('small 44-image test set')
     expect(d.caveat).toContain('not a guarantee of real-world performance')
     expect(d.slots).toEqual([{ title: 'Confusion matrix', note: 'Artifact not supplied yet' }, { title: 'Prediction gallery', note: 'Artifact not supplied yet' }])
-    expect(JSON.stringify(d)).not.toMatch(/leak|precision|f1|PyTorch|production/i)
+    expect(JSON.stringify({ ...d, benchmark: undefined })).not.toMatch(/leak|precision|f1|PyTorch|production/i)
+    expect(d.benchmark!.caveat).toContain('No pixel-level localization metric was evaluated')
   })
 })
 
@@ -111,7 +116,8 @@ describe('profile, skills, certifications and résumé', () => {
       expect(['Used in project', 'Practiced', 'Learning']).toContain(s.level)
       expect(s.evidence.length).toBeGreaterThan(0)
       if (s.slug) expect(portfolioProjects.some(p => p.slug === s.slug), s.slug).toBe(true)
-      if (s.level !== 'Learning' && s.name !== 'Git & GitHub') expect(s.slug, s.name).toBeDefined()
+      if (s.url) expect(s.url, s.name).toMatch(/^https:\/\/github\.com\/10ASB(\/[A-Za-z0-9_.-]+)?$/)
+      if (s.level !== 'Learning') expect(s.slug ?? s.url, s.name).toBeDefined()
     }
     expect(JSON.stringify(skills)).not.toMatch(/%|expert|advanced|proficien|power/i)
   })
@@ -132,10 +138,10 @@ describe('profile, skills, certifications and résumé', () => {
   it('contains only 4-week internship wording across the app source', () => {
     for (const file of sourceFiles('src')) {
       const text = readFileSync(file, 'utf8')
-      expect(text, file).not.toMatch(/(?:\b3|three)[- ]months?|Machine Learning Intern|ML Intern|Bluemind Solution\b(?!s)/i)
+      expect(text, file).not.toMatch(/(?:\b3|three)[- ]months?|Bluemind Solution\b(?!s)/i)
       expect(text, file).not.toMatch(/9148675400/)
     }
-    expect(dossier.experience.role).toBe('Internship-I (21INT58)')
+    expect(dossier.experience.code).toBe('Internship-I (21INT58)')
   })
 })
 
@@ -150,7 +156,7 @@ describe('J.A.R.V.I.S. grounding', () => {
     expect(prompt).toContain('Never construct, shorten or guess a URL')
     expect(prompt).toContain('say its repository is not available yet')
     const urls = [...new Set(prompt.match(/https?:\/\/[^\s"'\\)]+/g) ?? [])]
-    const allowed = [identity.linkedin, identity.github, identity.instagram, ...portfolioProjects.flatMap(p => [p.githubUrl, p.liveUrl]), ...dossier.achievements.map(a => 'verifyUrl' in a ? a.verifyUrl : undefined)].filter(Boolean)
+    const allowed = [identity.linkedin, identity.github, identity.instagram, ...portfolioProjects.flatMap(p => [p.githubUrl, p.liveUrl, ...(p.repos ?? []).map(r => r.url), ...(p.details?.days ?? []).flatMap(w => w.items.map(i => i.url))]), ...dossier.experience.weeks.flatMap(w => w.repos.map(r => r.url)), ...skills.map(s => s.url), ...dossier.achievements.map(a => 'verifyUrl' in a ? a.verifyUrl : undefined)].filter(Boolean)
     for (const url of urls) expect(allowed, url).toContain(url)
   })
   it('quotes skills with their honest levels', () => {
@@ -159,10 +165,13 @@ describe('J.A.R.V.I.S. grounding', () => {
     expect(prompt).toContain('"level":"Learning"')
   })
   it('states the 4-week internship, the two IBM certificates and the capstone caveat', () => {
-    expect(prompt).toContain('it was 4 weeks, offline, at Bluemind Solutions Pvt. Ltd., Mysuru (Internship-I, 21INT58), status Completed')
+    expect(prompt).toContain('it was 4 weeks, offline, at Bluemind Solutions Pvt. Ltd., Mysuru (Internship-I, 21INT58), status Completed, role Machine Learning Intern, 3–28 August 2026')
     expect(prompt).toContain('2 IBM SkillsBuild certificates')
     expect(prompt).toContain('reported on a small 44-image test set and are not a guarantee of real-world performance')
-    expect(prompt).toContain('confusion matrix, prediction images and repository have not been supplied yet')
+    expect(prompt).toContain('confusion matrix and prediction images have not been supplied yet')
+    expect(prompt).toContain('83 original MVTec AD glass bottle test images')
+    expect(prompt).toContain('1.00 on this run only')
+    expect(prompt).toContain('never claim defect localization')
   })
   it('describes AgriFarm as in progress and not deployed, with planned modules', () => {
     expect(prompt).toContain('AgriFarm: status is In Progress — not deployed')
