@@ -1,4 +1,3 @@
-import { createFileRoute } from '@tanstack/react-router'
-import { WorkPage } from '@/components/portfolio'
-import { pageMeta } from '@/lib/page-meta'
-export const Route=createFileRoute('/work/other')({head:()=>pageMeta('Other Projects','In-progress work, labs, coursework and concepts by Akshay S Bharadwaj, each labelled with an honest status.'),component:()=> <WorkPage galleryOnly view="other"/>})
+import { createFileRoute, redirect } from '@tanstack/react-router'
+// The separate "Other projects" page was merged into /work; keep the old address working.
+export const Route = createFileRoute('/work/other')({ beforeLoad: () => { throw redirect({ to: '/work', statusCode: 301 }) } })

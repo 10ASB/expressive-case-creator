@@ -1,3 +1,4 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { ContactPage } from '@/components/portfolio'
-export const Route = createFileRoute('/contact')({head: () => ({meta:[{title:'Contact — Akshay S Bharadwaj'},{name:'description',content:'Contact Akshay in Mysuru about AI projects, internships, and collaborations. Connect by email, GitHub, or LinkedIn.'},{property:'og:title',content:'Comms Channel — Establish a connection'},{property:'og:description',content:'Great systems start with a conversation. Contact Akshay by email, LinkedIn or GitHub.'},{property:'og:type',content:'website'},{name:'twitter:card',content:'summary_large_image'}]}),component:ContactPage})
+import { pageMeta } from '@/lib/page-meta'
+export const Route = createFileRoute('/contact')({ head: () => pageMeta('Contact', 'Contact Akshay in Mysuru about internships, AI projects and collaborations. Connect by email, GitHub or LinkedIn.'), component: ContactPage })
